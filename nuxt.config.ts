@@ -6,8 +6,6 @@ export default defineNuxtConfig({
   devtools: { enabled: true },
   modules: ['@nuxtjs/tailwindcss', '@nuxtjs/supabase'],
 
-
-
   runtimeConfig: {
     AccessToken: process.env.AccessToken,
 
