@@ -34,7 +34,7 @@ const handleLogout = async () => {
               </svg>
             </div>
             <NuxtLink to="/" class="text-2xl font-black tracking-tighter bg-clip-text text-transparent bg-gradient-to-r from-white to-slate-400">
-              ភាពយន្តសេវី
+              ភាពយន្តសេរី
             </NuxtLink>
           </div>
 
