@@ -1,6 +1,8 @@
 <script setup lang="ts">
 const isMenuOpen = ref(false)
 const searchQuery = ref('')
+const user = useSupabaseUser()
+const supabase = useSupabaseClient()
 
 const navLinks = [
   { name: 'ភាពយន្ត', href: '/movies' },
@@ -8,6 +10,11 @@ const navLinks = [
   { name: 'កំពុងពេញនិយម', href: '/trending' },
   { name: 'រឿងរបស់ខ្ញុំ', href: '/my-list' },
 ]
+
+const handleLogout = async () => {
+  await supabase.auth.signOut()
+  navigateTo('/login')
+}
 </script>
 
 <template>
@@ -60,10 +67,34 @@ const navLinks = [
               />
             </div>
             
-            <button class="flex items-center justify-center w-10 h-10 rounded-full bg-slate-800 border border-slate-700 hover:bg-slate-700 transition-all overflow-hidden border-2 border-transparent hover:border-rose-500/50 relative group">
-               <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix" alt="User" class="w-full h-full object-cover" />
-               <div class="absolute inset-0 bg-rose-500/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
-            </button>
+            <!-- Auth Actions -->
+            <div v-if="user" class="flex items-center gap-4">
+              <button 
+                @click="handleLogout"
+                class="text-sm font-bold text-slate-400 hover:text-rose-500 transition-colors uppercase tracking-widest"
+              >
+                ចាកចេញ
+              </button>
+              <div class="w-10 h-10 rounded-full bg-slate-800 border border-slate-700 overflow-hidden border-2 border-transparent hover:border-rose-500/50 relative group">
+                <img :src="`https://api.dicebear.com/7.x/avataaars/svg?seed=${user.email}`" alt="User" class="w-full h-full object-cover" />
+                <div class="absolute inset-0 bg-rose-500/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+              </div>
+            </div>
+            
+            <div v-else class="flex items-center gap-4">
+              <NuxtLink 
+                to="/login" 
+                class="text-sm font-bold text-slate-400 hover:text-white transition-colors"
+              >
+                ចូលគណនី
+              </NuxtLink>
+              <NuxtLink 
+                to="/register" 
+                class="px-5 py-2.5 bg-rose-600 hover:bg-rose-500 text-white rounded-xl text-sm font-bold transition-all hover:scale-105 active:scale-95 shadow-lg shadow-rose-600/20"
+              >
+                ចុះឈ្មោះ
+              </NuxtLink>
+            </div>
           </div>
 
           <!-- Mobile Menu Button -->
@@ -101,6 +132,41 @@ const navLinks = [
             >
               {{ link.name }}
             </NuxtLink>
+          </div>
+
+          <!-- Mobile Auth -->
+          <div class="px-3 pb-6 border-b border-slate-800/50 mb-6">
+            <div v-if="user" class="flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <img :src="`https://api.dicebear.com/7.x/avataaars/svg?seed=${user.email}`" class="w-10 h-10 rounded-xl bg-slate-800" />
+                <div class="text-left">
+                  <p class="text-sm font-bold text-white truncate max-w-[150px]">{{ user.email }}</p>
+                  <p class="text-[10px] text-slate-500 uppercase font-black tracking-widest">Logged In</p>
+                </div>
+              </div>
+              <button 
+                @click="handleLogout(); isMenuOpen = false"
+                class="px-4 py-2 bg-rose-500/10 text-rose-500 text-xs font-bold rounded-lg uppercase tracking-widest"
+              >
+                ចាកចេញ
+              </button>
+            </div>
+            <div v-else class="grid grid-cols-2 gap-4">
+              <NuxtLink 
+                to="/login" 
+                class="flex items-center justify-center py-3 bg-slate-800 text-white rounded-xl font-bold text-sm"
+                @click="isMenuOpen = false"
+              >
+                ចូលគណនី
+              </NuxtLink>
+              <NuxtLink 
+                to="/register" 
+                class="flex items-center justify-center py-3 bg-rose-600 text-white rounded-xl font-bold text-sm shadow-lg shadow-rose-600/20"
+                @click="isMenuOpen = false"
+              >
+                ចុះឈ្មោះ
+              </NuxtLink>
+            </div>
           </div>
           <div class="relative px-3">
             <span class="absolute inset-y-0 left-6 flex items-center">
